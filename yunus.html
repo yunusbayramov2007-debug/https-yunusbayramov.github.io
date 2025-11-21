@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Yunus Gamil — Portfolio</title>
+  <meta name="description" content="Yunus Gamil — professional portfolio. Əlaqə: +994774438286 | yunusbayramov2007@gmail.com" />
+  <meta property="og:title" content="Yunus Gamil — Portfolio" />
+  <meta property="og:description" content="Yunus Gamil — professional portfolio. Əlaqə: +994774438286" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0b1226" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>Y</text></svg>">
+
+  <style>
+    /* Reset + base */
+    :root{
+      --bg:#f6f9fc;
+      --card:#ffffff;
+      --accent:#0b7cff;
+      --muted:#6b7280;
+      --text:#0b1226;
+      --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,var(--bg),#e9f0fb);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* Container */
+    .container{
+      max-width:1000px;
+      margin:32px auto;
+      padding:20px;
+    }
+
+    /* Header / Nav */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),#6a9cff);
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;
+      box-shadow:0 6px 18px rgba(11,28,58,0.12);
+    }
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px}
+    nav a:hover{color:var(--text);background:rgba(11,28,58,0.04)}
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 340px;
+      gap:22px;
+      align-items:center;
+      margin-bottom:26px;
+    }
+    .intro{
+      background:var(--card);
+      border-radius:14px;
+      padding:22px;
+      box-shadow:0 10px 30px rgba(11,28,58,0.06);
+    }
+    .intro h1{margin:0 0 8px;font-size:28px}
+    .intro p{margin:0;color:var(--muted)}
+    .cta-row{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;
+      text-decoration:none;font-weight:700;border:0;cursor:pointer;
+    }
+    .btn-primary{background:var(--accent);color:white;box-shadow:0 6px 18px rgba(11,28,58,0.12)}
+    .btn-ghost{background:transparent;border:1px solid rgba(11,28,58,0.06);color:var(--text)}
+
+    /* Contact card */
+    .card{
+      background:linear-gradient(180deg,var(--glass),rgba(255,255,255,0.8));
+      border-radius:14px;padding:18px;
+      backdrop-filter: blur(6px);
+      box-shadow:0 8px 24px rgba(11,28,58,0.06);
+    }
+    .contact-item{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+    .contact-item svg{width:22px;height:22px;flex-shrink:0;color:var(--accent)}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* Sections */
+    section{margin-bottom:20px}
+    h2{margin:0 0 12px;font-size:18px}
+    .grid-3{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+    }
+    .service{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(11,28,58,0.04)}
+    .service h3{margin:0 0 8px;font-size:15px}
+    .portfolio{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+    }
+    .thumb{height:120px;border-radius:10px;background:linear-gradient(135deg,#dbeeff,#eef6ff);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+
+    /* Footer / socials */
+    .socials{display:flex;gap:10px;flex-wrap:wrap}
+    .socials a{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:8px;background:var(--card);text-decoration:none;box-shadow:0 6px 18px rgba(11,28,58,0.04)}
+    .muted{color:var(--muted);font-size:13px}
+
+    /* Contact form */
+    form{display:grid;gap:10px}
+    input[type="text"],input[type="email"],textarea{
+      border:1px solid rgba(11,28,58,0.06);padding:12px;border-radius:10px;font-size:14px;background:transparent
+    }
+    textarea{min-height:120px;resize:vertical}
+    .row{display:flex;gap:10px}
+    .row > *{flex:1}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+      .portfolio{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:520px){
+      .grid-3{grid-template-columns:1fr}
+      .portfolio{grid-template-columns:1fr}
+      nav{display:none}
+      header{align-items:flex-start;flex-direction:column;gap:8px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">Y</div>
+        <div>
+          <strong>Yunus Gamil</strong><br>
+          <span class="small">Full-stack / Portfolio</span>
+        </div>
+      </div>
+
+      <nav aria-label="Ana naviqasiya">
+        <a href="#about">Haqqımda</a>
+        <a href="#services">Xidmətlər</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Əlaqə</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="intro card">
+          <h1>Salam — mən Yunus Gamil 👋</h1>
+          <p>İnteraktiv veb-saytlar, oyun modları və scriptlər üzrə təcrübəm var. Mobil və desktop üçün optimallaşdırılmış tək-səhifə portfoliodur.</p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="tel:+994774438286">📞 Zəng et: +994774438286</a>
+            <a class="btn btn-ghost" href="mailto:yunusbayramov2007@gmail.com">✉️ Email göndər</a>
+            <a class="btn btn-ghost" href="#portfolio">🖼️ Portfolio</a>
+          </div>
+
+          <div style="margin-top:14px" class="small">
+            Mövcud platformalar: <strong>Web, Mobile, Desktop</strong> — responsiv dizayn və PWA-ya uyğun.
+          </div>
+        </div>
+
+        <aside class="card">
+          <h3>Əlaqə</h3>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5.5C3 4.7 3.7 4 4.5 4h15c.8 0 1.5.7 1.5 1.5V18.5C21 19.3 20.3 20 19.5 20h-15C3.7 20 3 19.3 3 18.5V5.5z" stroke="currentColor" stroke-width="1.2"/></svg>
+            <div>
+              <div style="font-weight:700">Telefon</div>
+              <a href="tel:+994774438286" class="small">+994 77 443 8286</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5C4 5.7 4.7 5 5.5 5h13c.8 0 1.5.7 1.5 1.5v11c0 .8-.7 1.5-1.5 1.5h-13C4.7 19 4 18.3 4 17.5v-11z" stroke="currentColor" stroke-width="1.2"/></svg>
+            <div>
+              <div style="font-weight:700">Email</div>
+              <a href="mailto:yunusbayramov2007@gmail.com" class="small">yunusbayramov2007@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contact-item" style="margin-top:8px">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.2"/></svg>
+            <div>
+              <div style="font-weight:700">Yer</div>
+              <div class="small">Azərbaycan</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="small">Sosial:</div>
+            <div class="socials" style="margin-top:8px">
+              <a href="#" title="Facebook" aria-label="Facebook">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 3h3v4h-3v14h-5V7H9V3h3V1.5C12 0.7 12.7 0 13.5 0h0C14.3 0 15 0.7 15 1.5V3z" fill="currentColor"/></svg>
+              </a>
+              <a href="#" title="Instagram" aria-label="Instagram">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.2"/></svg>
+              </a>
+              <a href="#" title="Twitter/X" aria-label="Twitter">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 5.9c-.6.3-1.2.5-1.9.6.7-.4 1.1-1.1 1.3-1.9-.6.4-1.3.7-2.1.9C18.7 4.8 17.8 4.5 17 4.5c-1.5 0-2.7 1.2-2.7 2.7 0 .2 0 .5.1.7-2.3-.1-4.3-1.2-5.6-2.9-.2.4-.4.9-.4 1.4 0 .9.4 1.7 1.1 2.2-.5 0-1-.1-1.4-.4v.1c0 1.3.9 2.4 2.1 2.6-.5.1-1 .2-1.5.1.4 1.3 1.5 2.3 2.9 2.3C9 17.6 7.6 18 6.2 18c-.4 0-.8 0-1.2-.1C5 18.9 6.5 19.5 8.2 19.5c5 0 7.8-4.2 7.8-7.8v-.4c.5-.3 1.1-.8 1.5-1.3-.4.2-.9.3-1.4.4z" fill="currentColor"/></svg>
+              </a>
+              <a href="#" title="LinkedIn" aria-label="LinkedIn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4.98 3.5C4.98 4.328 4.33 5 3.5 5S2 4.328 2 3.5 2.67 2 3.5 2 4.98 2.672 4.98 3.5zM2 8h3v12H2zM9 8h3v1.6c.4-.7 1.5-1.6 3.2-1.6C18.1 8 20 9.7 20 13.2V20h-3v-6.2c0-1.5-.5-2.5-1.9-2.5-1.6 0-2.3 1.1-2.3 2.5V20H9z" fill="currentColor"/></svg>
+              </a>
+              <a href="#" title="GitHub" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 .5C5.7.5.9 5.3.9 11.6c0 4.6 3 8.5 7.2 9.9.5.1.7-.2.7-.5v-1.9c-2.9.6-3.5-1.4-3.5-1.4-.5-1.2-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 .1 1.9.7 2.3 1.1.3-.8.9-1.5 1.6-1.8-2.3-.3-4.7-1.1-4.7-5 0-1.1.4-2 1-2.7-.2-.2-.5-1.2.1-2.5 0 0 .9-.3 2.8 1 0-.3.1-.7.4-1.1-2.3-.3-4.7-1.1-4.7-5 0-1.1.4-2 1-2.7.1-.2.3-.3.5-.2 2.4 1.1 5 1.8 7.6 1.8s5.2-.7 7.6-1.8c.2 0 .4 0 .5.2.7.7 1 1.6 1 2.7 0 3.9-2.5 4.7-4.7 5 .5.4.9 1.1.9 2.2v3.2c0 .3.2.6.7.5 4.2-1.4 7.2-5.3 7.2-9.9C23.1 5.3 18.3.5 12 .5z" fill="currentColor"/></svg>
+              </a>
+              <a href="#" title="YouTube" aria-label="YouTube">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M23 7.2s-.2-1.6-.8-2.3c-.8-.9-1.7-.9-2.1-1C16.4 3.4 12 3.4 12 3.4h-.1s-4.4 0-8 0c-.4 0-1.3 0-2.1 1C1.2 5.6 1 7.2 1 7.2S1 9 1 10.8v2.4C1 16 1.1 17.8 1.1 17.8s.2 1.6.8 2.3c.8.9 1.9.9 2.4 1 1.7.2 7.1.2 7.1.2s4.4 0 8 0c.4 0 1.3 0 2.1-1 .6-.7.8-2.3.8-2.3S23 16 23 14.2v-2.4C23 9 23 7.2 23 7.2z" fill="currentColor"/></svg>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section id="about">
+        <h2>Haqqımda</h2>
+        <div class="card">
+          <p>
+            Mən <strong>Yunus Gamil</strong>. Veb inkişaf, oyun scriptləri və alətlər üzərində işləyirəm.
+            Layihələrimi responsive şəkildə, həm mobil, həm də desktop istifadəçilərinə uyğun hazırlayıram.
+            Əlaqə üçün <a href="mailto:yunusbayramov2007@gmail.com">yunusbayramov2007@gmail.com</a> və ya <a href="tel:+994774438286">+994774438286</a>.
+          </p>
+        </div>
+      </section>
+
+      <section id="services">
+        <h2>Xidmətlər</h2>
+        <div class="grid-3">
+          <div class="service">
+            <h3>Veb inkişaf</h3>
+            <p class="small">HTML, CSS, JavaScript, responsiv dizayn, PWA hazırlığı.</p>
+          </div>
+          <div class="service">
+            <h3>Script / Mod</h3>
+            <p class="small">Oyun üçün Lua/other scriptlər, mod menüləri, test və optimizasiya.</p>
+          </div>
+          <div class="service">
+            <h3>UX / UI & Deploy</h3>
+            <p class="small">Sade və istifadəsi asan interfeyslər, GitHub Pages və statik hosting üçün optimizasiya.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="portfolio">
+        <h2>Portfolio</h2>
+        <div class="portfolio">
+          <div class="thumb">Layihə 1</div>
+          <div class="thumb">Layihə 2</div>
+          <div class="thumb">Layihə 3</div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Əlaqə</h2>
+        <div class="card">
+          <form id="contactForm" onsubmit="return handleSubmit(event)">
+            <div class="row">
+              <input type="text" id="name" placeholder="Adınız" required value="Yunus Gamil">
+              <input type="email" id="email" placeholder="Email" required value="yunusbayramov2007@gmail.com">
+            </div>
+            <input type="text" id="phone" placeholder="Telefon" value="+994774438286" required>
+            <textarea id="message" placeholder="Mesajınız..." required>Salam! Mən sizinlə əlaqə saxlamaq istəyirəm.</textarea>
+            <div style="display:flex;gap:10px;align-items:center;margin-top:6px">
+              <button class="btn btn-primary" type="submit">Mesaj göndər</button>
+              <a class="btn btn-ghost" href="mailto:yunusbayramov2007@gmail.com?subject=Portfolio%20ilə%20əlaqə">Email ilə göndər</a>
+            </div>
+            <p id="formResult" class="muted" style="margin-top:8px"></p>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <footer style="margin-top:18px;text-align:center">
+      <div class="muted">© <span id="year"></span> Yunus Gamil — Bütün hüquqlar qorunur.</div>
+    </footer>
+  </div>
+
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple form handling (no backend)
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      // Basic validation
+      if(!name || !email || !message){
+        document.getElementById('formResult').textContent = 'Zəhmət olmasa bütün tələb olunan sahələri doldurun.';
+        return false;
+      }
+
+      // Open default email client as fallback (mailto)
+      const subject = encodeURIComponent('Veb-sayt vasitəsilə əlaqə — ' + name);
+      const body = encodeURIComponent('Ad: ' + name + '\\nTelefon: ' + phone + '\\nEmail: ' + email + '\\n\\nMesaj:\\n' + message);
+      const mailto = 'mailto:yunusbayramov2007@gmail.com?subject=' + subject + '&body=' + body;
+      window.location.href = mailto;
+
+      document.getElementById('formResult').textContent = 'Email müştəri açılır...';
+      return false;
+    }
+  </script>
+</body>
+</html>
